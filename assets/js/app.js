@@ -32,7 +32,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
    ================================================================ */
 var S = {
   type: 'url',
-  url: '',
+  url: 'https://engr-shuvo-portfolio.vercel.app/',
   dotStyle: 'circle',
   eyeStyle: 'square',
   fgColor: '#FFFFFF',
@@ -53,7 +53,7 @@ var _lastQR = null;
    QR GENERATOR WRAPPER
    ================================================================ */
 function makeQR(text) {
-  var t = text && text.trim() ? text.trim() : 'https://ilovescan.com';
+  var t = text && text.trim() ? text.trim() : 'https://engr-shuvo-portfolio.vercel.app/';
   for (var v = 1; v <= 40; v++) {
     try {
       var q = qrcode(v, 'H');
@@ -172,36 +172,51 @@ function renderQR() {
   var canvas = document.getElementById('qcanvas');
   if (!canvas) return;
 
-  var text = (S.shortenOn && S.shortUrl) ? S.shortUrl : S.url;
-  var qr = makeQR(text);
-  if (!qr) { showToast('Text too long for QR code', 'err'); return; }
-  _lastQR = qr;
-
-  drawQRToCanvas(canvas, qr, canvas.width);
-
-  var n = qr.getModuleCount();
-  var verBadge = document.getElementById('ver-badge');
-  if (verBadge) verBadge.textContent = 'v' + ((n - 17) / 4 | 0 || 1);
-
-  var len = (S.url || '').length;
-  var pct = Math.max(55, Math.min(99, 98 - Math.floor(len / 4)));
-  if (S.gradient.on) pct = Math.max(pct - 4, 55);
-  if (S.logoOn && S.logoUrl) pct = Math.max(pct - 3, 55);
-
-  var scanFill = document.getElementById('scan-fill');
-  var scanPct = document.getElementById('scan-pct');
-  if (scanFill) scanFill.style.width = pct + '%';
-  if (scanPct) scanPct.textContent = pct + '%';
-
-  var lov = document.getElementById('logo-ov');
-  if (lov) {
-    if (S.logoOn && S.logoUrl) {
-      document.getElementById('logo-img').src = S.logoUrl;
-      lov.style.display = 'flex';
-    } else {
-      lov.style.display = 'none';
-    }
+  var qrcard = document.getElementById('qrcard');
+  if (qrcard) {
+    qrcard.style.transition = 'all 0.3s ease';
+    qrcard.style.opacity = '0.4';
+    qrcard.style.filter = 'blur(8px) scale(0.98)';
   }
+
+  clearTimeout(window._qrRenderTimer);
+  window._qrRenderTimer = setTimeout(function() {
+    var text = (S.shortenOn && S.shortUrl) ? S.shortUrl : S.url;
+    var qr = makeQR(text);
+    if (!qr) { showToast('Text too long for QR code', 'err'); return; }
+    _lastQR = qr;
+
+    drawQRToCanvas(canvas, qr, canvas.width);
+
+    var n = qr.getModuleCount();
+    var verBadge = document.getElementById('ver-badge');
+    if (verBadge) verBadge.textContent = 'v' + ((n - 17) / 4 | 0 || 1);
+
+    var len = (S.url || '').length;
+    var pct = Math.max(55, Math.min(99, 98 - Math.floor(len / 4)));
+    if (S.gradient.on) pct = Math.max(pct - 4, 55);
+    if (S.logoOn && S.logoUrl) pct = Math.max(pct - 3, 55);
+
+    var scanFill = document.getElementById('scan-fill');
+    var scanPct = document.getElementById('scan-pct');
+    if (scanFill) scanFill.style.width = pct + '%';
+    if (scanPct) scanPct.textContent = pct + '%';
+
+    var lov = document.getElementById('logo-ov');
+    if (lov) {
+      if (S.logoOn && S.logoUrl) {
+        document.getElementById('logo-img').src = S.logoUrl;
+        lov.style.display = 'flex';
+      } else {
+        lov.style.display = 'none';
+      }
+    }
+
+    if (qrcard) {
+      qrcard.style.opacity = '1';
+      qrcard.style.filter = 'none';
+    }
+  }, 1000);
 }
 
 function drawQRToCanvas(canvas, qr, size) {
