@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#474746",
+                        "on-primary-container": "#525c00",
+                        "on-primary": "#2e3400",
+                        "surface-variant": "#363436",
+                        "secondary-fixed": "#e4e2e1",
+                        "on-surface-variant": "#c7c8ad",
+                        "tertiary": "#e3e8ff",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "tertiary-fixed": "#dae1ff",
+                        "on-tertiary-fixed": "#051943",
+                        "on-tertiary": "#1e2f59",
+                        "inverse-primary": "#596400",
+                        "on-tertiary-container": "#455582",
+                        "inverse-surface": "#e7e1e3",
+                        "on-tertiary-fixed-variant": "#354571",
+                        "inverse-on-surface": "#323032",
+                        "outline": "#91937a",
+                        "on-secondary": "#303030",
+                        "outline-variant": "#464834",
+                        "primary-fixed-dim": "#bdd200",
+                        "background": "#141315",
+                        "primary-container": "#c3d809",
+                        "on-secondary-fixed-variant": "#474746",
+                        "tertiary-container": "#bbcbff",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#dff536",
+                        "on-background": "#e7e1e3",
+                        "surface-container": "#211f21",
+                        "surface-dim": "#141315",
+                        "on-secondary-container": "#b6b5b4",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-fixed": "#d9ee2e",
+                        "error-container": "#93000a",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1d1b1d",
+                        "tertiary-fixed-dim": "#b5c5f9",
+                        "surface-tint": "#bdd200",
+                        "on-primary-fixed": "#1a1e00",
+                        "on-error": "#690005",
+                        "surface-bright": "#3b383a",
+                        "on-surface": "#e7e1e3",
+                        "surface-container-high": "#2b292b",
+                        "surface": "#141315",
+                        "on-primary-fixed-variant": "#434b00",
+                        "surface-container-lowest": "#0f0e0f",
+                        "surface-container-highest": "#363436",
+                        "secondary": "#c8c6c5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "qr-card": "18px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "xl": "64px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Inter"],
+                        "headline-xl-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    }catch(_e){}</script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(195,216,9,0.3);
+        }
+        .neon-glow-hover:hover {
+            box-shadow: 0 0 25px rgba(195,216,9,0.5);
+        }
+        
+        .qr-stage {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+
+        .qr-card-3d {
+            transform: rotateX(15deg) rotateY(-10deg) translateZ(0);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 
+                -30px 50px 80px rgba(0, 0, 0, 0.9),
+                0 0 50px rgba(195, 216, 9, 0.05) inset,
+                0 0 0 1px rgba(255,255,255,0.1);
+        }
+        
+        .qr-card-3d:hover {
+            transform: rotateX(5deg) rotateY(0deg) translateZ(40px);
+        }
+    </style>
+</head><body class="text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary selection:text-on-primary bg-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-lg border-b border-outline-variant/30 shadow-[0_0_20px_rgba(195,216,9,0.1)] transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-md:px-margin-mobile">
+<div class="font-headline-md text-primary font-bold tracking-tighter">
+<span class="hidden md:inline font-headline-md text-headline-md text-primary">QR Matrix Pro</span>
+<span class="inline md:hidden font-headline-md text-headline-md-mobile text-primary font-bold tracking-tighter">QR Matrix Pro</span>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md transition-colors hover:bg-primary/10 hover:shadow-[0_0_10px_rgba(195,216,9,0.2)] px-2 rounded-t-sm" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md hover:bg-primary/10 hover:shadow-[0_0_10px_rgba(195,216,9,0.2)] px-2 py-1 rounded-sm" href="#">History</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md hover:bg-primary/10 hover:shadow-[0_0_10px_rgba(195,216,9,0.2)] px-2 py-1 rounded-sm" href="#">Templates</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md hover:bg-primary/10 hover:shadow-[0_0_10px_rgba(195,216,9,0.2)] px-2 py-1 rounded-sm" href="#">Analytics</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hidden md:flex items-center justify-center p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hidden md:flex items-center justify-center p-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg neon-glow-hover transition-all">
+                    Upgrade Plan
+                </button>
+<button class="md:hidden flex items-center justify-center p-2 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile, flex on Desktop) -->
+<!-- Main Content Area -->
+<main class="flex-1 pt-[88px] flex flex-col min-h-screen">
+<div class="flex-1 w-full max-w-[1600px] mx-auto p-margin-mobile md:p-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Configuration Panel -->
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Content Section -->
+<section class="glass-panel rounded-qr-card p-6 md:p-8 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">link</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Data Type</h3>
+</div>
+<div class="space-y-6 relative z-10">
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-primary/10 border border-primary text-primary font-label-sm text-label-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">language</span> URL
+                            </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline font-label-sm text-label-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">contact_page</span> vCard
+                            </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline font-label-sm text-label-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">wifi</span> Wi-Fi
+                            </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline font-label-sm text-label-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[16px]">mail</span> Email
+                            </button>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">DESTINATION URL</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-body-md py-3 px-4 rounded-xl transition-colors" placeholder="Enter URL here..." type="text" value="https://qrmatrix.pro/neon-edition"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_paste</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low/50 p-4 rounded-xl border border-outline-variant/50">
+<div class="flex flex-col">
+<span class="font-label-md text-primary">Shorten URL</span>
+<span class="text-xs text-on-surface-variant mt-1">Creates dynamic QR code with tracking</span>
+</div>
+<button class="w-12 h-6 bg-primary rounded-full relative transition-colors duration-300">
+<span class="absolute right-1 top-1 w-4 h-4 bg-background rounded-full"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Style-->
+<section class="glass-panel rounded-qr-card p-6 md:p-8">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">grain</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Dot Style</h3>
+</div>
+<span class="text-xs font-mono text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">Density: Medium</span>
+</div>
+<div class="grid grid-cols-5 gap-3 mb-6">
+<button class="aspect-square rounded-xl bg-surface-container border border-outline-variant hover:border-outline flex items-center justify-center transition-all">
+<div class="w-6 h-6 bg-primary rounded-sm"></div>
+</button>
+<button class="aspect-square rounded-xl bg-primary/10 border-2 border-primary flex items-center justify-center transition-all neon-glow">
+<div class="w-6 h-6 bg-primary rounded-full"></div>
+</button>
+<button class="aspect-square rounded-xl bg-surface-container border border-outline-variant hover:border-outline flex items-center justify-center transition-all">
+<div class="w-6 h-6 bg-primary" style="border-radius: 50% 0 50% 0;"></div>
+</button>
+<button class="aspect-square rounded-xl bg-surface-container border border-outline-variant hover:border-outline flex items-center justify-center transition-all">
+<div class="w-6 h-6 bg-primary rotate-45 rounded-sm"></div>
+</button>
+<button class="aspect-square rounded-xl bg-surface-container border border-outline-variant hover:border-outline flex items-center justify-center transition-all relative overflow-hidden">
+<div class="w-8 h-8 border-[3px] border-primary rounded-full absolute -top-1 -left-1"></div>
+<div class="w-8 h-8 border-[3px] border-primary rounded-full absolute -bottom-1 -right-1"></div>
+</button>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Quiet Zone (Margin)</span>
+<span class="text-primary font-mono text-xs">4 modules</span>
+</div>
+<input class="w-full appearance-none bg-transparent h-1 rounded-full cursor-pointer border border-outline-variant" max="8" min="1" type="range" value="4"/>
+</div>
+</section>
+<!-- Advanced Options Grid (Colors & Eyes) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Color Palette -->
+<section class="glass-panel rounded-qr-card p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Color Palette</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl border border-outline-variant/50">
+<span class="font-label-sm text-on-surface-variant">Foreground</span>
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono text-primary">#C3D809</span>
+<div class="w-8 h-8 rounded-lg bg-primary neon-glow border border-white/20 cursor-pointer"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl border border-outline-variant/50">
+<span class="font-label-sm text-on-surface-variant">Background</span>
+<div class="flex items-center gap-3">
+<span class="text-xs font-mono uppercase text-on-surface-variant">Transparent</span>
+<div class="w-8 h-8 rounded-lg bg-transparent border border-outline-variant cursor-pointer" style="background-image: linear-gradient(45deg, #363436 25%, transparent 25%), linear-gradient(-45deg, #363436 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #363436 75%), linear-gradient(-45deg, transparent 75%, #363436 75%); background-size: 8px 8px; background-position: 0 0, 0 4px, 4px -4px, -4px 0px;"></div>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container/50 border border-outline-variant rounded-xl font-label-sm text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-2 mt-2 border-dashed">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Gradient
+                            </button>
+</div>
+</section>
+<!-- Branding -->
+<section class="glass-panel rounded-qr-card p-6">
+<div class="flex justify-between items-center mb-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Branding</h3>
+</div>
+<div class="w-8 h-4 bg-primary/20 rounded-full relative">
+<span class="absolute right-1 top-1 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center text-center hover:border-primary/50 transition-colors cursor-pointer bg-surface-container-low/50 h-32 mt-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant mb-2">cloud_upload</span>
+<p class="text-sm text-primary font-medium">Upload Logo</p>
+<p class="text-xs text-on-surface-variant mt-1">SVG or PNG up to 2MB</p>
+</div>
+</section>
+</div>
+</div>
+<!-- Right Column: Preview & Export -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center relative min-h-[700px] qr-stage bg-gradient-to-b from-transparent to-surface-dim/30 rounded-3xl border border-white/5 sticky top-[104px]">
+<!-- Top Controls in Preview -->
+<div class="absolute top-6 left-6 right-6 flex justify-between items-start z-20 pointer-events-none">
+<div class="bg-surface-dim/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-2 pointer-events-auto">
+<span class="material-symbols-outlined text-primary text-sm">visibility</span>
+<span class="text-xs font-medium text-primary uppercase tracking-wider">Luminous Stage</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm ml-2 cursor-pointer hover:text-primary">expand_more</span>
+</div>
+<div class="bg-surface-dim/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 flex items-center gap-3 pointer-events-auto shadow-lg">
+<span class="text-xs text-on-surface-variant">Scannability</span>
+<div class="w-20 h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-primary shadow-[0_0_10px_rgba(195,216,9,0.8)]"></div>
+</div>
+<span class="text-xs font-bold text-primary">92%</span>
+</div>
+</div>
+<!-- Ambient Glow behind QR -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]"></div>
+</div>
+<!-- Floating QR Card -->
+<div class="qr-card-3d w-96 h-96 bg-surface-container/50 backdrop-blur-xl rounded-[32px] border border-outline-variant/30 p-8 flex flex-col items-center justify-center relative z-10">
+<div class="w-full h-full bg-surface-container-highest rounded-2xl p-5 shadow-[inset_0_4px_20px_rgba(0,0,0,0.2)] relative overflow-hidden flex items-center justify-center border border-white/5">
+<!-- Simulated Matrix -->
+<div class="w-full h-full grid grid-cols-12 grid-rows-12 gap-[2px]">
+<!-- Eyes -->
+<div class="col-span-3 row-span-3 border-4 border-primary rounded-sm flex items-center justify-center relative neon-glow">
+<div class="w-3/5 h-3/5 bg-primary rounded-sm"></div>
+</div>
+<div class="col-start-10 col-span-3 row-span-3 border-4 border-primary rounded-sm flex items-center justify-center relative neon-glow">
+<div class="w-3/5 h-3/5 bg-primary rounded-sm"></div>
+</div>
+<div class="col-start-1 row-start-10 col-span-3 row-span-3 border-4 border-primary rounded-sm flex items-center justify-center relative neon-glow">
+<div class="w-3/5 h-3/5 bg-primary rounded-sm"></div>
+</div>
+<!-- Random Dots (Simulated) -->
+<script>
+                                for(let i=0; i<144; i++) {
+                                    // Skip eye regions roughly
+                                    if( (i%12 < 4 && Math.floor(i/12) < 4) || (i%12 > 7 && Math.floor(i/12) < 4) || (i%12 < 4 && Math.floor(i/12) > 7) ) {
+                                        continue;
+                                    }
+                                    let isFilled = Math.random() > 0.4;
+                                    if(isFilled) {
+                                        document.write('<div class="bg-primary rounded-full opacity-90"></div>');
+                                    } else {
+                                        document.write('<div></div>');
+                                    }
+                                }
+                            </script>
+</div>
+</div>
+</div>
+<!-- Download Options Panel -->
+<div class="absolute bottom-8 left-0 right-0 flex flex-col items-center gap-4 z-20">
+<div class="bg-surface-dim/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2 flex items-center gap-2 shadow-2xl">
+<button class="px-5 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-white/10 hover:text-primary transition-all">PNG</button>
+<button class="px-5 py-2.5 rounded-xl bg-white/10 text-sm font-medium text-primary shadow-inner border border-white/5">SVG</button>
+<button class="px-5 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-white/10 hover:text-primary transition-all">PDF</button>
+<div class="w-px h-6 bg-white/10 mx-2"></div>
+<select class="bg-transparent text-sm text-primary border-none focus:ring-0 cursor-pointer appearance-none pl-2 pr-6 py-2">
+<option class="bg-surface-dim text-primary">2048px</option>
+<option class="bg-surface-dim text-primary">4096px</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary px-10 py-3.5 rounded-full font-semibold hover:bg-primary-fixed active:scale-95 transition-all shadow-[0_0_30px_rgba(195,216,9,0.4)] flex items-center gap-3 text-lg">
+<span class="material-symbols-outlined">download</span>
+<span>Download Assets</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-surface-container-lowest border-t border-outline-variant/10 relative z-10 max-md:w-full max-md:ml-0">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-md:px-margin-mobile gap-md">
+<div class="font-headline-md text-primary text-headline-md">
+                QR Matrix Pro
+            </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                © 2024 QR Matrix Pro. All rights reserved.
+            </div>
+<div class="flex flex-wrap justify-center gap-6 font-body-sm text-body-sm">
+<a class="text-on-secondary-container hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">License</a>
+<a class="text-on-secondary-container hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div></div></footer></body></html>
