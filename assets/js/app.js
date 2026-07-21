@@ -32,12 +32,12 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
    ================================================================ */
 var S = {
   type: 'url',
-  url: 'https://ilovescan.com',
+  url: '',
   dotStyle: 'circle',
   eyeStyle: 'square',
-  fgColor: '#C3D809',
+  fgColor: '#FFFFFF',
   bgColor: 'transparent',
-  gradient: { on: false, c1: '#C3D809', c2: '#00BCD4', angle: 135 },
+  gradient: { on: false, c1: '#FFFFFF', c2: '#00BCD4', angle: 135 },
   margin: 4,
   format: 'png',
   resolution: 2048,
