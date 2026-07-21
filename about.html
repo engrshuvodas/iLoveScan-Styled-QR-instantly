@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>iLoveScan — About Software & Developer</title>
+<meta name="description" content="Learn more about iLoveScan and the developer behind the application."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mob-overlay" id="mob-ov">
+  <div class="mob-menu">
+    <button class="mob-close ib" id="mob-close" aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+    <a href="index.html" class="mnl"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+    <a href="history.html" class="mnl"><span class="material-symbols-outlined">history</span>History</a>
+    <a href="templates.html" class="mnl"><span class="material-symbols-outlined">grid_view</span>Templates</a>
+    <a href="about.html" class="mnl active"><span class="material-symbols-outlined">info</span>About</a>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="tb-inner">
+    <a href="index.html" class="brand" style="text-decoration:none">
+      <span class="material-symbols-outlined brand-icon">qr_code_2</span>
+      <span>iLoveScan</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nl">Dashboard</a>
+      <a href="history.html" class="nl">History</a>
+      <a href="templates.html" class="nl">Templates</a>
+      <a href="about.html" class="nl active">About</a>
+    </div>
+    <div class="tb-right">
+      <button class="ib dsk" id="notif-btn" title="Notifications" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+      <button class="ib dsk" id="settings-btn" title="Settings" aria-label="Settings"><span class="material-symbols-outlined">settings</span></button>
+      <button class="upgrade-btn neon-hover" id="upgrade-btn">Upgrade Plan</button>
+      <button class="hamburger" id="ham-btn" aria-label="Toggle navigation menu"><span class="material-symbols-outlined">menu</span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="sec active">
+  <div class="spage">
+    <div class="phdr">
+      <div><h1 class="ptitle">About Software & Developer</h1><p class="psub">Learn more about iLoveScan and the developer behind the application</p></div>
+    </div>
+
+    <div class="about-layout">
+      <!-- DEVELOPER PROFILE CARD -->
+      <div class="dev-card">
+        <div class="dev-hdr">
+          <div class="dev-avatar-wrap">
+            <img src="assets/images/shuvo-pro.png" alt="Engr Shuvo Das" class="dev-avatar-img"/>
+          </div>
+          <div>
+            <div class="dev-name">Engr Shuvo Das</div>
+            <div class="dev-role">Full Stack Developer | Digital Marketer</div>
+          </div>
+        </div>
+
+        <div class="dev-info-list">
+          <div class="dev-info-item">
+            <span class="material-symbols-outlined">location_on</span>
+            <span>Gujarat, India 🇮🇳</span>
+          </div>
+          <div class="dev-info-item">
+            <span class="material-symbols-outlined">school</span>
+            <span>B.Tech in Computer Science Engineering, Parul University</span>
+          </div>
+          <div class="dev-info-item">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Fiverr Level 2 Seller | International Client Experience</span>
+          </div>
+        </div>
+
+        <div style="font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--osv);text-transform:uppercase;margin-bottom:8px">Tech Stack & Skills</div>
+        <div class="dev-skills">
+          <span class="skill-chip">JavaScript</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">Java</span>
+          <span class="skill-chip">MySQL</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">Next.js</span>
+          <span class="skill-chip">WordPress</span>
+          <span class="skill-chip">SEO</span>
+          <span class="skill-chip">Cybersecurity</span>
+        </div>
+
+        <div class="contacts-header">
+          <span class="material-symbols-outlined" style="color:var(--p)">connect_without_contact</span>
+          <span>Connect & Contact</span>
+        </div>
+        <div class="contact-grid">
+          <a href="https://wa.me/+919641700503" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">chat</span>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://linkedin.com/in/engrshuvoda" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">work</span>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/engrshuvodas" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">code</span>
+            <span>GitHub</span>
+          </a>
+          <a href="mailto:engrshuvoda@gmail.com" class="c-btn">
+            <span class="material-symbols-outlined">mail</span>
+            <span>Email</span>
+          </a>
+          <a href="https://engr-shuvo-portfolio.vercel.app" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">language</span>
+            <span>Portfolio</span>
+          </a>
+          <a href="https://youtube.com/channel/UCEJ0R871tF2PLT27q9azYWg" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">play_circle</span>
+            <span>YouTube</span>
+          </a>
+          <a href="https://x.com/engrshuvodas" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">tag</span>
+            <span>Twitter / X</span>
+          </a>
+          <a href="https://facebook.com/engr.shuvo74886" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">groups</span>
+            <span>Facebook</span>
+          </a>
+          <a href="https://fiverr.com/shuvo_das74886" target="_blank" rel="noopener" class="c-btn">
+            <span class="material-symbols-outlined">star</span>
+            <span>Fiverr</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- SOFTWARE INFO CARD -->
+      <div class="glass soft-card">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div class="si" style="width:42px;height:42px;background:rgba(223,245,54,.15)"><span class="material-symbols-outlined" style="font-size:24px">qr_code_2</span></div>
+          <div>
+            <h2 style="font-size:20px;font-weight:700;color:var(--os)">iLoveScan — QR Code Generator</h2>
+            <div style="font-size:12px;color:var(--p);font-family:monospace">v2.4 Neon Lime Edition</div>
+          </div>
+        </div>
+        <p style="font-size:13.5px;color:var(--osv);line-height:1.55;margin-bottom:20px">
+          iLoveScan is a state-of-the-art web application engineered for creating, styling, and rendering high-precision custom QR codes. Built with responsive glassmorphism aesthetic and HTML5 Canvas renderer for seamless cross-platform performance.
+        </p>
+
+        <div class="soft-features">
+          <div class="feat-item">
+            <div class="feat-icon"><span class="material-symbols-outlined">grain</span></div>
+            <div>
+              <div class="feat-title">Custom Module Geometries</div>
+              <div class="feat-desc">Choose from 5 distinct dot styles (Square, Circle, Leaf, Diamond, Ring) and 4 Eye pattern frames.</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon"><span class="material-symbols-outlined">palette</span></div>
+            <div>
+              <div class="feat-title">Dynamic Color Engine & Gradients</div>
+              <div class="feat-desc">Configure foreground, background transparency, and linear gradient angles with instant live updates.</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon"><span class="material-symbols-outlined">download</span></div>
+            <div>
+              <div class="feat-title">Multi-Format High-Res Exports</div>
+              <div class="feat-desc">Export high-resolution PNG (up to 4096px), scalable vector SVG, or print-ready PDF files.</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon"><span class="material-symbols-outlined">history</span></div>
+            <div>
+              <div class="feat-title">Client-Side Storage & Presets</div>
+              <div class="feat-desc">Automatically saves generated QR history locally and provides 1-click curated design templates.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="ftinner">
+    <div class="ftbrand">iLoveScan — QR Code Generator</div>
+    <div class="ftcopy">© 2024 iLoveScan by Engr Shuvo Das. All rights reserved.</div>
+    <nav class="ftlinks">
+      <a href="#">Terms</a><a href="#">Privacy</a><a href="#">License</a><a href="#">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>iLoveScan — Templates</title>
+<meta name="description" content="Explore professionally designed QR code templates."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mob-overlay" id="mob-ov">
+  <div class="mob-menu">
+    <button class="mob-close ib" id="mob-close" aria-label="Close menu"><span class="material-symbols-outlined">close</span></button>
+    <a href="index.html" class="mnl"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+    <a href="history.html" class="mnl"><span class="material-symbols-outlined">history</span>History</a>
+    <a href="templates.html" class="mnl active"><span class="material-symbols-outlined">grid_view</span>Templates</a>
+    <a href="about.html" class="mnl"><span class="material-symbols-outlined">info</span>About</a>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="tb-inner">
+    <a href="index.html" class="brand" style="text-decoration:none">
+      <span class="material-symbols-outlined brand-icon">qr_code_2</span>
+      <span>iLoveScan</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nl">Dashboard</a>
+      <a href="history.html" class="nl">History</a>
+      <a href="templates.html" class="nl active">Templates</a>
+      <a href="about.html" class="nl">About</a>
+    </div>
+    <div class="tb-right">
+      <button class="ib dsk" id="notif-btn" title="Notifications" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+      <button class="ib dsk" id="settings-btn" title="Settings" aria-label="Settings"><span class="material-symbols-outlined">settings</span></button>
+      <button class="upgrade-btn neon-hover" id="upgrade-btn">Upgrade Plan</button>
+      <button class="hamburger" id="ham-btn" aria-label="Toggle navigation menu"><span class="material-symbols-outlined">menu</span></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="sec active">
+  <div class="spage">
+    <div class="phdr">
+      <div><h1 class="ptitle">Templates</h1><p class="psub">Start with a professionally designed preset</p></div>
+    </div>
+    <div class="tgrid" id="tmpl-grid"></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="ftinner">
+    <div class="ftbrand">iLoveScan — QR Code Generator</div>
+    <div class="ftcopy">© 2024 iLoveScan by Engr Shuvo Das. All rights reserved.</div>
+    <nav class="ftlinks">
+      <a href="#">Terms</a><a href="#">Privacy</a><a href="#">License</a><a href="#">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
