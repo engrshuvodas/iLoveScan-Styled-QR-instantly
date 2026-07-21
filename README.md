@@ -1,60 +1,88 @@
-<h1>iLoveScan — QR Code Generator</h1>
+<div align="center">
+  <img src="assets/images/iLoveScan%20full%20page%20view.png" alt="iLoveScan Dashboard" width="100%" />
 
-<p>
-  <strong>iLoveScan</strong> is a browser-based QR code generator that lets you create beautiful, scannable QR codes with custom styles, colors, logos, and instant PNG, SVG, and PDF export — fully client-side, no backend required.
-</p>
+  <h1>iLoveScan — QR Code Generator</h1>
+  <p>A professional, highly-customizable QR code designer built with a modern glassmorphism aesthetic.</p>
 
-<h2>Features</h2>
-<ul>
-  <li>Standalone <code>qr-generator.html</code> page, no build step.</li>
-  <li>Powered by <code>qr-code-styling</code> v1.6.0 for styled QR codes.</li>
-  <li>Uses <code>jsPDF</code> v2.5.1 for A4 PDF export in the browser.</li>
-  <li>Custom URL input with template presets (e.g. different card layouts).</li>
-  <li>Multiple QR dot styles (square, dot, rounded, classy, etc.).</li>
-  <li>Color controls for dots, background, and corner eyes.</li>
-  <li>Corner eye (finder) style options for squares and dots.</li>
-  <li>Logo upload with size and margin sliders.</li>
-  <li>Advanced settings for size, margin (quiet zone), and ECC level.</li>
-  <li>Scannability indicator and ECC warning when using logos.</li>
-  <li>Download as PNG, SVG, or PDF with a centered QR and title.</li>
-  <li>Settings saved in <code>localStorage</code> with reset to defaults.</li>
-</ul>
+  <p>
+    <img src="https://img.shields.io/badge/version-2.4-brightgreen.svg" alt="Version">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License">
+    <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" alt="HTML5">
+    <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white" alt="CSS3">
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JS">
+  </p>
+</div>
 
-<h2>Tech Stack</h2>
-<ul>
-  <li>Plain HTML + JavaScript only.</li>
-  <li><code>qr-code-styling</code> v1.6.0 (CDN).</li>
-  <li><code>jsPDF</code> v2.5.1 (CDN).</li>
-  <li>No backend, no frameworks, no build tools.</li>
-</ul>
+<br />
 
-<h2>Getting Started</h2>
-<ol>
-  <li>Clone this repository.</li>
-  <li>Open <code>qr-generator.html</code> in your browser.</li>
-  <li>Choose a template or enter your custom URL.</li>
-  <li>Adjust style, colors, corners, and logo as needed.</li>
-  <li>Click PNG, SVG, or PDF to export your QR code.</li>
-</ol>
+## 🌟 Overview
 
-<h2>Key Sections</h2>
-<ul>
-  <li><strong>Card URL</strong> — select a preset or enter a custom URL.</li>
-  <li><strong>Dot Style</strong> — switch between different QR dot patterns.</li>
-  <li><strong>Colors</strong> — set foreground, background, and eye colors.</li>
-  <li><strong>Corner Eye Design</strong> — customize square and dot styles.</li>
-  <li><strong>Logo</strong> — upload a logo with size and margin controls.</li>
-  <li><strong>Advanced</strong> — size, margin, and ECC (L/M/Q/H, H by default).</li>
-  <li><strong>Download</strong> — export QR as PNG, SVG, or A4 PDF.</li>
-  <li><strong>Save / Reset</strong> — persist settings via <code>localStorage</code>.</li>
-</ul>
+**iLoveScan** is a state-of-the-art web application engineered for creating, styling, and rendering high-precision custom QR codes. The tool operates completely client-side, leveraging an HTML5 Canvas renderer for seamless cross-platform performance without relying on backend APIs for generation.
 
-<h2>Why iLoveScan?</h2>
-<p>
-  iLoveScan focuses on a smooth, single-file workflow: drop it into any project, open in a browser, and you instantly get a full-featured QR code designer with no extra setup.
-</p>
+Whether you need a quick URL link, a digital business card (vCard), or a Wi-Fi configuration matrix, iLoveScan provides an unparalleled visual editing experience.
 
-<h2>License</h2>
-<p>
-  This project is open source. See the repository for licensing details.
-</p>
+## ✨ Key Features
+
+- **🎨 Modern Glassmorphism UI**: A beautifully crafted dark-mode interface with neon lime accents and sleek animations.
+- **📱 Responsive Layout**: Fully optimized for Desktop, Tablet, and Mobile devices.
+- **🔣 Multiple Data Types**: Generate codes for URLs, vCards, Wi-Fi Networks, Email, SMS, and Phone numbers.
+- **🖌️ Advanced Customization**:
+  - **Dot Styles**: Choose from square, circle, diamond, or leaf patterns.
+  - **Eye Styles**: Customize the outer frame and inner pupil independently.
+  - **Colors**: Adjust foreground colors, gradient directions, and background transparency.
+  - **Logo Integration**: Upload a central logo or watermark with adjustable padding and size.
+- **💾 Export Options**: Download your high-resolution QR codes in `PNG`, `SVG`, or `PDF` formats (up to 2048px).
+- **⏱️ Local History**: Saves your previous designs to browser `localStorage` so you can retrieve them later via the History dashboard.
+
+## 🚀 Getting Started
+
+Since iLoveScan is built with pure Vanilla HTML, CSS, and JS, there is no build step or node environment required.
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/engrshuvodas/iLoveScan-Styled-QR-instantly.git
+   ```
+
+2. **Open the project:**
+   Simply open the `index.html` file in your preferred web browser, or run a local server (like VS Code Live Server) for the best experience.
+
+## 📁 Project Structure
+
+```text
+iLoveScan-Styled-QR-instantly/
+├── index.html            # Dashboard & Live QR Designer
+├── history.html          # Saved QR Codes History
+├── templates.html        # Preset Design Templates
+├── about.html            # Software Specs & Developer Profile
+├── assets/
+│   ├── css/
+│   │   └── style.css     # Global Styles & Layout
+│   ├── js/
+│   │   ├── app.js        # Core Application Logic
+│   │   └── qrcode.js     # QR Generation Engine
+│   └── images/
+│       ├── iLoveScan full page view.png  # Preview Image
+│       └── shuvo-pro.png                 # Profile Image
+└── README.md
+```
+
+## 👨‍💻 About the Developer
+
+**Engr Shuvo Das**
+*Full Stack Developer | Digital Marketer*
+
+- 🌍 Location: Gujarat, India 🇮🇳
+- 🎓 Education: B.Tech in Computer Science Engineering, Parul University
+- 💼 Freelance: Fiverr Level 2 Seller | International Client Experience
+
+**Connect with me:**
+- [WhatsApp](https://wa.me/+919641700503)
+- [LinkedIn](https://linkedin.com/in/engrshuvoda)
+- [GitHub](https://github.com/engrshuvodas)
+- [YouTube](https://youtube.com/channel/UCEJ0R871tF2PLT27q9azYWg)
+- [Twitter/X](https://x.com/engrshuvodas)
+- [Portfolio](https://engr-shuvo-portfolio.vercel.app)
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
